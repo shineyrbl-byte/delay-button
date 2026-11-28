@@ -4,6 +4,8 @@
 
 **Live app → https://delay-button.vercel.app** (no sign-up, works on your phone)
 
+**▶️ Demo video (1:42) → https://youtu.be/N_C_iKf6yEg**
+
 Most dishwashers, washing machines, dryers and EV chargers already let you delay the start. Almost nobody uses it, because nobody knows *what* to set it to. Delay Button tells you: the exact delay to press so the run lands on the cleanest electricity before your "done by" time, and how much CO₂ that saves.
 
 - **⚡ Grid mode (Great Britain, live):** the official 48-hour regional carbon intensity forecast for your postcode, half-hour by half-hour, with today's fuel mix.

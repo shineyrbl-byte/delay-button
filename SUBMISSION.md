@@ -7,6 +7,9 @@
 **Links**
 - Try it: https://delay-button.vercel.app
 - Code: https://github.com/shineyrbl-byte/delay-button
+- Video demo link: https://youtu.be/N_C_iKf6yEg
+
+**Image gallery (upload in this order, from ~/Downloads):** delay-button-1-cover, 2-the-button-to-press, 3-live-grid-forecast, 4-impact, 5-rooftop-solar, 6-editable-and-mobile
 
 **Built with:** typescript, vite, svg, carbon-intensity-api, open-meteo, vercel
 
