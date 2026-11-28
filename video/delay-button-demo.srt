@@ -1,0 +1,76 @@
+1
+00:00:00,000 --> 00:00:05,196
+Almost every dishwasher, washing machine and EV charger already has a Delay button.
+
+2
+00:00:05,196 --> 00:00:11,179
+Almost nobody uses it, because nobody knows what to set it to. Delay Button tells you.
+
+3
+00:00:11,179 --> 00:00:20,164
+This is the live carbon intensity forecast for London, for the next 48 hours, from Britain's National Energy System Operator.
+
+4
+00:00:20,164 --> 00:00:27,520
+Right now the grid is at 164 grams of CO₂ per kilowatt hour. At its cleanest, it drops to 119.
+
+5
+00:00:27,520 --> 00:00:30,475
+Tell it what you're running and when it has to be done.
+
+6
+00:00:30,475 --> 00:00:37,629
+For each appliance, it tries every delay your machine actually offers that still finishes in time, and picks the cleanest.
+
+7
+00:00:37,629 --> 00:00:42,201
+So for the dishwasher, done by 7am, press: delay 5 hours.
+
+8
+00:00:42,201 --> 00:00:48,576
+That cuts its emissions by 26 percent, about 12 kilograms of CO₂ a year.
+
+9
+00:00:48,576 --> 00:00:58,008
+Across the house, that's 20 kilograms a year, like not driving 122 kilometres in a petrol car, from a button you already own.
+
+10
+00:00:58,008 --> 00:01:04,465
+Everything is editable: energy per run, run time, deadline, and the delay steps your machine allows.
+
+11
+00:01:04,465 --> 00:01:08,229
+Add an EV charge, and the plan updates instantly.
+
+12
+00:01:08,229 --> 00:01:11,883
+No British grid data where you live? Switch to rooftop solar.
+
+13
+00:01:11,883 --> 00:01:15,417
+It uses the sunshine forecast for your town and panel size.
+
+14
+00:01:15,417 --> 00:01:21,828
+In Madrid, the washing machine moves to tomorrow at midday, and runs entirely on your own panels.
+
+15
+00:01:21,828 --> 00:01:23,654
+It's honest about its limits.
+
+16
+00:01:23,654 --> 00:01:29,449
+Forecasts change, savings are estimates, and it tells you when starting now is already best.
+
+17
+00:01:29,449 --> 00:01:33,640
+No account, no server. Your settings stay on your device.
+
+18
+00:01:33,640 --> 00:01:38,472
+Delay Button. The cleanest kilowatt hour is the one you run at the right time.
+
+19
+00:01:38,472 --> 00:01:42,378
+Try it at delay-button.vercel.app.
+

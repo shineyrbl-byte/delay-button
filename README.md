@@ -11,21 +11,30 @@ Most dishwashers, washing machines, dryers and EV chargers already let you delay
 
 Built for **Green Shift Hacks 2026**.
 
+![Delay Button](docs/gallery/1-cover.png)
+
 ## Why it matters
 
 Grid electricity isn't equally dirty all day. In Great Britain the same kilowatt-hour can carry roughly twice the CO₂ in an evening gas peak as on a windy night. Flexible loads such as dishwashers, laundry, hot water and EV charging don't care when they run, as long as they're done in time.
 
-With the live London forecast while building this (28 Nov 2026), the planner recommended:
+With the live London forecast on 28 Nov 2026 (the one in the demo video), the planner recommended:
 
 | Appliance | Press | CO₂ vs starting now |
 |---|---|---|
-| 🍽️ Dishwasher (1.1 kWh, done by 7am) | Delay 6h | 180 g → 134 g (−26%) |
-| 🧺 Washing machine (0.8 kWh) | Delay 6h | 132 g → 97 g (−26%) |
-| 🌀 Tumble dryer (2.5 kWh) | Delay 5h | 415 g → 303 g (−27%) |
+| 🍽️ Dishwasher (1.1 kWh, done by 7am) | Delay 5h | 180 g → 134 g (−26%) |
+| 🧺 Washing machine (0.8 kWh) | Delay 5h | 132 g → 97 g (−26%) |
+| 🌀 Tumble dryer (2.5 kWh, done by 8pm) | Delay 1h | 415 g → 407 g (−2%) |
 
-That's about **31 kg of CO₂ a year** for one household, from a button that's already on the machine and costs nothing. In solar mode (Madrid, 3 kWp) it moved the washer and dryer to midday and cut what they buy from the grid by about 40%.
+That's about **20 kg of CO₂ a year** for one household (≈ 80 kg with twice-weekly EV charging), from a button that's already on the machine and costs nothing. The numbers change with each day's forecast; on a calm evening they're bigger. In solar mode (Madrid, 3 kWp) it moved the washing machine to midday tomorrow, where it runs entirely on the panels.
 
 Shifting demand away from peaks also eases the grid at the times it most needs help, which is when the dirtiest power stations get switched on.
+
+## Gallery
+
+| | |
+|---|---|
+| ![The exact delay to press](docs/gallery/2-the-button-to-press.png) | ![Live grid forecast](docs/gallery/3-live-grid-forecast.png) |
+| ![Impact](docs/gallery/4-impact.png) | ![Rooftop solar](docs/gallery/5-rooftop-solar.png) |
 
 ## How it works
 

@@ -1,0 +1,9 @@
+Almost every dishwasher, washing machine and E V charger already has a Delay button. Almost nobody uses it, because nobody knows what to set it to. Delay Button tells you.
+This is the live carbon intensity forecast for London, for the next forty-eight hours, from Britain's National Energy System Operator. Right now the grid is at 164 grams of C O 2 per kilowatt hour. At its cleanest, it drops to 119.
+Tell it what you're running and when it has to be done. For each appliance, it tries every delay your machine actually offers that still finishes in time, and picks the cleanest.
+So for the dishwasher, done by seven a.m., press: delay 5 hours. That cuts its emissions by 26 percent, about 12 kilograms of C O 2 a year.
+Across the house, that's 20 kilograms a year, like not driving 122 kilometres in a petrol car, from a button you already own.
+Everything is editable: energy per run, run time, deadline, and the delay steps your machine allows. Add an E V charge, and the plan updates instantly.
+No British grid data where you live? Switch to rooftop solar. It uses the sunshine forecast for your town and panel size. In Madrid, the washing machine moves to tomorrow at midday, and runs entirely on your own panels.
+It's honest about its limits. Forecasts change, savings are estimates, and it tells you when starting now is already best. No account, no server. Your settings stay on your device.
+Delay Button. The cleanest kilowatt hour is the one you run at the right time. Try it at delay button dot vercel dot app.

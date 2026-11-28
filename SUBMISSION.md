@@ -15,7 +15,7 @@
 ## About the project (paste into "Story")
 
 ## Inspiration
-Almost every dishwasher, washing machine, dryer and EV charger has a **Delay** button. It may be the most widely owned climate tool on Earth, and almost nobody uses it, because nobody knows what to set it to. Meanwhile the electricity those machines use isn't equally clean all day. In Great Britain a kilowatt-hour can carry about twice the CO₂ during the evening gas peak as on a windy night. We wanted to turn that gap into one simple instruction: *press Delay 6h.*
+Almost every dishwasher, washing machine, dryer and EV charger has a **Delay** button. It may be the most widely owned climate tool on Earth, and almost nobody uses it, because nobody knows what to set it to. Meanwhile the electricity those machines use isn't equally clean all day. In Great Britain a kilowatt-hour can carry about twice the CO₂ during the evening gas peak as on a windy night. We wanted to turn that gap into one simple instruction: *press Delay 5h.*
 
 ## What it does
 You tell Delay Button what you're running and when it must be done (for example "dishwasher, done by 7am"). It replies with the exact delay to press on your machine, when the run will happen, and how much CO₂ that saves compared with pressing Start now, plus the yearly total.
@@ -27,11 +27,11 @@ A forecast chart marks where each appliance's best run lands. Appliances are ful
 
 ## Environmental impact
 With the live London forecast while we built this (28 Nov 2026):
-- Dishwasher: **Delay 6h**, 180 g → 134 g CO₂ (−26%)
-- Washing machine: **Delay 6h**, 132 g → 97 g (−26%)
-- Tumble dryer: **Delay 5h**, 415 g → 303 g (−27%)
+- Dishwasher: **Delay 5h**, 180 g → 134 g CO₂ (−26%)
+- Washing machine: **Delay 5h**, 132 g → 97 g (−26%)
+- Tumble dryer (needed by 8pm): **Delay 1h**, only −2%, and the app says so honestly
 
-Together that's about **31 kg of CO₂ a year for one household**, at zero cost, using hardware people already own. Adding an EV charge put the total near 90 kg a year. In solar mode (Madrid, 3 kWp) it moved laundry to midday and cut grid electricity for those runs by about 40%. Shifting flexible demand off evening peaks also reduces how often the dirtiest "peaker" plants have to run, which matters more as grids add wind and solar.
+Together that's about **20 kg of CO₂ a year for one household**, at zero cost, using hardware people already own. Adding twice-weekly EV charging takes it to about 80 kg a year. Savings vary with each day's forecast. In solar mode (Madrid, 3 kWp) it moved the washing machine to midday tomorrow, where it runs entirely on the panels. Shifting flexible demand off evening peaks also reduces how often the dirtiest "peaker" plants have to run, which matters more as grids add wind and solar.
 
 ## How we built it
 - **Planner:** a pure TypeScript module with unit tests. For each appliance it tries every delay the machine actually offers that still finishes by the deadline, scores each run by the energy it draws in every half-hour it overlaps (grams of CO₂, or kWh bought from the grid after a background household load), and picks the cleanest, choosing the earliest when there's a tie.
