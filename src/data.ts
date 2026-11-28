@@ -37,11 +37,21 @@ export async function fetchGrid(postcode: string): Promise<GridForecast> {
   };
 }
 
+/** "Pune" or "Pune, India". Picks the most populous match (the API ranks fuzzy hits oddly for small towns). */
 export async function geocode(query: string): Promise<{ name: string; lat: number; lon: number } | null> {
-  const res = await fetch(`https://geocoding-api.open-meteo.com/v1/search?count=1&language=en&format=json&name=${encodeURIComponent(query.trim())}`);
+  const [place = '', country = ''] = query.split(',').map((x) => x.trim());
+  if (!place) return null;
+  const res = await fetch(`https://geocoding-api.open-meteo.com/v1/search?count=10&language=en&format=json&name=${encodeURIComponent(place)}`);
   if (!res.ok) return null;
-  const body = (await res.json().catch(() => null)) as null | { results?: { name: string; country?: string; latitude: number; longitude: number }[] };
-  const r = body?.results?.[0];
+  type Hit = { name: string; country?: string; latitude: number; longitude: number; population?: number };
+  const body = (await res.json().catch(() => null)) as null | { results?: Hit[] };
+  let hits = body?.results ?? [];
+  if (country) {
+    const c = country.toLowerCase();
+    const inCountry = hits.filter((h) => h.country?.toLowerCase().startsWith(c));
+    if (inCountry.length) hits = inCountry;
+  }
+  const r = hits.reduce<Hit | undefined>((best, h) => (!best || (h.population ?? 0) > (best.population ?? 0) ? h : best), undefined);
   return r ? { name: r.country ? `${r.name}, ${r.country}` : r.name, lat: r.latitude, lon: r.longitude } : null;
 }
 

@@ -18,7 +18,7 @@ function load(): Saved {
     const s = JSON.parse(localStorage.getItem(KEY) ?? 'null') as Saved | null;
     if (s?.appliances?.length) return s;
   } catch { /* first visit or storage blocked */ }
-  return { mode: 'grid', postcode: 'SW1A', place: 'Panaji', kwp: 3, appliances: DEFAULT_APPLIANCES.slice(0, 3) };
+  return { mode: 'grid', postcode: 'SW1A', place: 'Madrid, Spain', kwp: 3, appliances: DEFAULT_APPLIANCES.slice(0, 3) };
 }
 const state = {
   ...load(),
@@ -37,7 +37,8 @@ const save = () => {
 
 const $ = (s: string) => document.querySelector(s) as HTMLElement;
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c] ?? c);
-const time = (ms: number) => new Date(ms).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+// round to 5 minutes: runs start when you press the button, so seconds-precise times are noise
+const time = (ms: number) => new Date(Math.round(ms / 300_000) * 300_000).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
 const day = (ms: number) => {
   const d = new Date(ms), t = new Date();
   const tomorrow = new Date(t.getTime() + 86_400_000);
@@ -149,7 +150,7 @@ function render() {
       <form id="where" class="where">
         ${grid
           ? `<label>Your postcode <input name="postcode" value="${esc(state.postcode)}" placeholder="e.g. SW1A, M1, EH1" autocomplete="postal-code"></label>`
-          : `<label>Your town <input name="place" value="${esc(state.place)}" placeholder="e.g. Panaji, Phoenix, Madrid"></label>
+          : `<label>Your town <input name="place" value="${esc(state.place)}" placeholder="e.g. Pune, India or Phoenix"></label>
              <label class="small">Panels <span class="inline"><input name="kwp" type="number" min="0.5" max="50" step="0.5" value="${state.kwp}"> kWp</span></label>`}
         <button class="btn">${state.loading ? 'Loading…' : 'Update forecast'}</button>
       </form>
@@ -174,7 +175,7 @@ function render() {
       <div>
         <p class="muted small">If you press these delays today</p>
         <p class="huge">${grid ? grams(totalSaved) : kwh(totalSaved)} <small>${grid ? 'CO₂ saved' : 'less from the grid'}</small></p>
-        <p class="muted">${totalNow > 0 ? `${Math.round((totalSaved / totalNow) * 100)}% less than pressing Start now` : ''}</p>
+        <p class="muted">${totalSaved > (grid ? 0.5 : 0.005) ? `${Math.round((totalSaved / totalNow) * 100)}% less than pressing Start now` : 'Right now is already the best time to run everything.'}</p>
       </div>
       <div>
         <p class="muted small">Every time, for a year</p>
@@ -206,6 +207,7 @@ function render() {
         <li>Appliances are modelled as drawing power evenly. Real cycles peak while heating water, so savings are estimates.</li>
         <li>Solar is a simple estimate (no panel tilt, orientation or shading) with an assumed 0.3 kW background load.</li>
         <li>Live grid data covers Great Britain. Elsewhere, use solar mode.</li>
+        <li>All times and “done by” deadlines use your device’s time zone.</li>
       </ul>
     </section>
   </main>
@@ -228,13 +230,13 @@ function applianceCard(a: Appliance, p: Plan | undefined): string {
       </div>
       <p class="saving">${p.saved > (grid ? 0.5 : 0.005)
         ? `Saves <b>${grid ? grams(p.saved) : kwh(p.saved)}</b>${grid ? ' CO₂' : ' from the grid'} (${Math.round(p.savedPct * 100)}%) · <b>${grid ? grams(p.yearly) : kwh(p.yearly)}</b> a year`
-        : 'Now is already the best time 👍'}</p>`;
+        : p.options.length > 1 ? 'Starting now is already the best option before your deadline.' : 'Your deadline is too close to delay this run.'}</p>`;
   return `<article class="card appliance">
     <header>
       <h3><span class="icon">${a.icon}</span>${esc(a.name)}</h3>
       <button class="link" data-edit="${a.id}">${editing ? 'Done' : 'Edit'}</button>
     </header>
-    <p class="muted small">${a.kwh} kWh · ${a.minutes} min · done by ${a.deadlineHour === null ? 'anytime' : `${a.deadlineHour}:00`}</p>
+    <p class="muted small" title="Times are in your device's time zone">${a.kwh} kWh · ${a.minutes} min · done by ${a.deadlineHour === null ? 'anytime' : `${a.deadlineHour}:00`}</p>
     ${editing ? `
       <form class="edit" data-form="${a.id}">
         <label>Name <input name="name" value="${esc(a.name)}"></label>
