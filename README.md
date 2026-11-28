@@ -2,6 +2,8 @@
 
 **Your dishwasher already has a climate feature. It's the Delay button.**
 
+> ✅ **Submitted to Green Shift Hacks 2026** on 28 Nov 2026. Judges: open the [live app](https://delay-button.vercel.app) (no sign-up) or watch the [1:42 demo](https://youtu.be/N_C_iKf6yEg). The judging criterion is environmental impact; see [Why it matters](#why-it-matters) and [Limitations](#limitations).
+
 **Live app → https://delay-button.vercel.app** (no sign-up, works on your phone)
 
 **▶️ Demo video (1:42) → https://youtu.be/N_C_iKf6yEg**

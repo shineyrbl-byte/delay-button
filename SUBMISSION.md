@@ -1,5 +1,7 @@
 # Devpost submission: Green Shift Hacks 2026
 
+> ✅ Submitted 28 Nov 2026 · solo entry · results pending.
+
 **Project name:** Delay Button
 
 **Tagline:** Your dishwasher already has a climate feature. It's the Delay button. We tell you what to set it to.
